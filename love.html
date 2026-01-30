@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Indu 🖤</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    height: 100vh;
+    background: radial-gradient(circle at top, #1a1a1a, #000);
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+    color: #e0b0b0;
+}
+
+/* Play button */
+.music-btn {
+    position: fixed;
+    top: 15px;
+    right: 15px;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 22px;
+    background: #5a0f1b;
+    color: #f2c4c4;
+    cursor: pointer;
+    z-index: 10;
+}
+
+/* Photos */
+.photo {
+    position: absolute;
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 18px;
+    filter: grayscale(30%);
+    transition: box-shadow 2s ease, filter 2s ease;
+}
+
+.photo.glow {
+    filter: grayscale(0%);
+    box-shadow: 0 0 25px rgba(255,80,100,0.6);
+}
+
+.top { top: 20px; left: 50%; transform: translateX(-50%); }
+.bottom { bottom: 20px; left: 50%; transform: translateX(-50%); }
+.left { left: 15px; top: 50%; transform: translateY(-50%); }
+.right { right: 15px; top: 50%; transform: translateY(-50%); }
+
+/* Lyrics */
+.lyrics-box {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    max-width: 85%;
+}
+
+.lyrics-box h1 {
+    font-size: 30px;
+    margin-bottom: 12px;
+    color: #ffb3b3;
+}
+
+#lyrics {
+    font-size: 18px;
+    line-height: 1.7;
+    white-space: pre-wrap;
+}
+
+#lyrics::after {
+    content: "▌";
+    animation: blink 1.2s infinite;
+}
+
+@keyframes blink {
+    0%,50%,100% { opacity: 1; }
+    25%,75% { opacity: 0; }
+}
+
+/* Hearts */
+.hearts span {
+    position: absolute;
+    bottom: -20px;
+    font-size: 16px;
+    opacity: 0.6;
+    animation: floatUp linear forwards;
+}
+
+@keyframes floatUp {
+    from { transform: translateY(0); opacity: 0.6; }
+    to { transform: translateY(-110vh); opacity: 0; }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+    .photo { width: 95px; height: 95px; }
+    .lyrics-box h1 { font-size: 24px; }
+    #lyrics { font-size: 16px; }
+}
+</style>
+</head>
+
+<body>
+
+<button class="music-btn" onclick="playSong()">🎵 Play Song</button>
+<div class="hearts"></div>
+
+<!-- Photos -->
+<img src="top.jpg" class="photo top">
+<img src="bottom.jpg" class="photo bottom">
+<img src="left.jpg" class="photo left">
+<img src="right.jpg" class="photo right">
+
+<!-- Lyrics -->
+<div class="lyrics-box">
+    <h1>Timilai 🖤</h1>
+    <p id="lyrics"></p>
+</div>
+
+<audio id="song" src="song.mp3"></audio>
+
+<script>
+const lyricsText = `
+Kati Maya Garchu Timlai
+Dekhauna Sakena Kahile Ni
+
+Kati Aasha Thiyo Sangai
+Bitaune Jeewan Aati Nai
+
+Khali Aashu Matrai Chan
+Bidaai Ko Bela
+
+`;
+
+let index = 0;
+let started = false;
+const speed = 200; // 🔧 change typing speed here
+const lyricsEl = document.getElementById("lyrics");
+const song = document.getElementById("song");
+const heartsBox = document.querySelector(".hearts");
+const photos = document.querySelectorAll(".photo");
+
+function typeLyrics() {
+    if (index < lyricsText.length) {
+        lyricsEl.innerHTML += lyricsText[index] === "\n" ? "<br>" : lyricsText[index];
+        index++;
+        setTimeout(typeLyrics, speed);
+    }
+}
+
+function startHearts() {
+    setInterval(() => {
+        const heart = document.createElement("span");
+        heart.innerHTML = "🖤";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (6 + Math.random() * 4) + "s";
+        heartsBox.appendChild(heart);
+        setTimeout(() => heart.remove(), 10000);
+    }, 900);
+}
+
+function playSong() {
+    if (started) return;
+    started = true;
+
+    lyricsEl.innerHTML = "";
+    index = 0;
+
+    song.play();
+    photos.forEach(p => p.classList.add("glow"));
+    setTimeout(typeLyrics, 1800);
+    startHearts();
+}
+</script>
+
+</body>
+</html>

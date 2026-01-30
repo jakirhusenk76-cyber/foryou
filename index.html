@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Enter Name</title>
+<style>
+body {
+    background: black;
+    color: #ffb3b3;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    font-family: Arial;
+}
+input, button {
+    padding: 10px;
+    margin-top: 10px;
+}
+</style>
+</head>
+
+<body>
+<div>
+    <h2>Enter Your Name 🖤</h2>
+    <input id="nameInput" placeholder="Your name">
+    <br>
+    <button onclick="checkName()">Submit</button>
+</div>
+
+<script>
+const allowedNames = ["Indira", "Indu"]; // ✏️ EDIT NAMES HERE
+
+function checkName() {
+    const input = document.getElementById("nameInput").value.trim().toLowerCase();
+    const ok = allowedNames.map(n => n.toLowerCase()).includes(input);
+
+    if (ok) {
+        window.location.href = "love.html"; // 🔥 OPENS ANOTHER PAGE
+    } else {
+        alert("This page is not for you 🖤");
+    }
+}
+</script>
+</body>
+</html>
